@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import LandingPage from "@/components/LandingPage";
 import AdminConsole from "@/components/AdminConsole";
 import { isAdminRole } from "@/lib/roles";
 
@@ -2451,55 +2452,11 @@ export default function Home() {
         </div>
       )}
       {view === "home" && (
-        <>
-          <section className="premiumHero compactHomeHero">
-            <div className="heroGlow heroGlowOne"></div>
-            <div className="heroGlow heroGlowTwo"></div>
-            <div className="premiumHeroCopy">
-              <h1>
-                Find a life partner with <em>trust, dignity and tradition.</em>
-              </h1>
-              <p>
-                Create a genuine profile, discover compatible matches and
-                connect respectfully.
-              </p>
-              <div className="actions">
-                <button
-                  className="primary heroPrimary"
-                  onClick={() => setView(user ? "dashboard" : "register")}
-                >
-                  {user ? "Open my dashboard" : "Create Free Profile"}
-                </button>
-                <button
-                  className="secondary premiumSecondary"
-                  onClick={() => setView("profiles")}
-                >
-                  Search Profiles
-                </button>
-              </div>
-              <div className="premiumTrustRow">
-                <span>
-                  <b>✓</b> Trusted profiles
-                </span>
-                <span>
-                  <b>✓</b> Privacy first
-                </span>
-                <span>
-                  <b>✓</b> Secure connections
-                </span>
-              </div>
-            </div>
-            <div className="heroVisual">
-              <div className="heroImageFrame">
-                <img
-                  src="/hero-indian-couple.jpg"
-                  alt="Indian couple in elegant traditional attire"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </div>
-            </div>
-          </section>
+        <LandingPage
+          signedIn={Boolean(user)}
+          stats={homepageData.stats}
+          onNavigate={setView}
+        >
           {homepageData.primaryOffer && (
             <section
               className={`dynamicOfferStrip theme-${homepageData.primaryOffer.theme || "rose"}`}
@@ -2541,104 +2498,7 @@ export default function Home() {
               </button>
             </section>
           )}
-          <section className="publicTrustStats">
-            <div>
-              <span className="eyebrow">LIVE MANGALSAATH COMMUNITY</span>
-              <h2>Growing with trust, one meaningful beginning at a time.</h2>
-            </div>
-            <div className="publicStatGrid">
-              <article>
-                <b>
-                  {Number(
-                    homepageData.stats?.totalVisitors || 0,
-                  ).toLocaleString("en-IN")}
-                  +
-                </b>
-                <span>Unique Visitors</span>
-              </article>
-              <article>
-                <b>
-                  {Number(
-                    homepageData.stats?.registeredMembers || 0,
-                  ).toLocaleString("en-IN")}
-                  +
-                </b>
-                <span>Registered Members</span>
-              </article>
-              <article>
-                <b>
-                  {Number(
-                    homepageData.stats?.verifiedProfiles || 0,
-                  ).toLocaleString("en-IN")}
-                  +
-                </b>
-                <span>Verified Profiles</span>
-              </article>
-              <article>
-                <b>
-                  {Number(
-                    homepageData.stats?.premiumMembers || 0,
-                  ).toLocaleString("en-IN")}
-                  +
-                </b>
-                <span>Premium Members</span>
-              </article>
-            </div>
-          </section>
-          <section className="premiumStats compactStats">
-            <article>
-              <i>♡</i>
-              <div>
-                <b>Smart Matches</b>
-                <span>Focused discovery</span>
-              </div>
-            </article>
-            <article>
-              <i>✓</i>
-              <div>
-                <b>Trust Workflow</b>
-                <span>Verification indicators</span>
-              </div>
-            </article>
-            <article>
-              <i>🔒</i>
-              <div>
-                <b>Privacy Control</b>
-                <span>Respectful interaction</span>
-              </div>
-            </article>
-            <article>
-              <i>₹</i>
-              <div>
-                <b>Free to Start</b>
-                <span>Affordable upgrades</span>
-              </div>
-            </article>
-          </section>
-          <section className="compactJourney">
-            <div>
-              <span className="eyebrow">SIMPLE & MEANINGFUL</span>
-              <h2>Three steps to begin your journey.</h2>
-            </div>
-            <div className="journeyCards">
-              <article>
-                <b>01</b>
-                <h3>Create</h3>
-                <p>Add genuine details and preferences.</p>
-              </article>
-              <article>
-                <b>02</b>
-                <h3>Discover</h3>
-                <p>Find suitable profiles with focused filters.</p>
-              </article>
-              <article>
-                <b>03</b>
-                <h3>Connect</h3>
-                <p>Exchange interests before messaging.</p>
-              </article>
-            </div>
-          </section>
-        </>
+        </LandingPage>
       )}
       {view === "forceAdminPassword" && isAdminRole(user?.role) && (
         <section className="formPage authPage">
